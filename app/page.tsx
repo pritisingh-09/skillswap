@@ -1058,9 +1058,18 @@ export default function SkillSwapPage() {
     [preferences]
   );
 
+  // Live preview of the real partners that match the currently-selected
+  // filters, ranked by matching rate (best fit first).
+  const preferenceMatches = useMemo(
+    () =>
+      members
+        .filter((member) => matchesPreferences(member, draftPreferences))
+        .sort((a, b) => b.matchPercent - a.matchPercent),
+    [draftPreferences]
+  );
+
   const current = discoverPool[index];
   const next = discoverPool[index + 1];
-  const remaining = discoverPool.length - index;
 
   const resetDrag = useCallback(() => {
     setDragX(0);
@@ -1788,7 +1797,7 @@ export default function SkillSwapPage() {
 
       {activeTab === "Discover" && (
         <section className="mx-auto max-w-7xl px-6 py-8 md:px-12">
-          <div className="mb-7 flex items-end justify-between">
+          <div className="mb-7">
             <div>
               <h2 className="text-2xl font-medium tracking-tight">Discover Partners</h2>
               <p className="mt-1 text-sm text-[#99948b]">
@@ -1796,9 +1805,6 @@ export default function SkillSwapPage() {
                 the buttons.
               </p>
             </div>
-            <span className="text-sm text-[#99948b]">
-              {Math.max(remaining, 0)} to discover
-            </span>
           </div>
 
           <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_320px]">
@@ -2060,9 +2066,26 @@ export default function SkillSwapPage() {
                 </div>
 
                 <p className="mt-3 rounded-2xl bg-[#f3eff8] px-4 py-2.5 text-sm text-[#65527f]">
-                  {discoverPool.length} of {members.length} partners match your
-                  filters.
+                  {preferenceMatches.length === 0
+                    ? "No partners match your filters."
+                    : `${preferenceMatches.length} of ${members.length} partners match your filters.`}
                 </p>
+
+                {preferenceMatches.length > 0 && (
+                  <div className="mt-2 space-y-2">
+                    {preferenceMatches.map((member) => (
+                      <div
+                        key={member.id}
+                        className="flex items-center justify-between gap-3 rounded-2xl bg-[#f3eff8] px-4 py-2.5 text-sm text-[#65527f]"
+                      >
+                        <span className="truncate">{member.name}</span>
+                        <span className="shrink-0 font-medium text-[#8d75bb]">
+                          {member.matchPercent}% match
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+                )}
 
                 <div className="mt-5 space-y-4">
                   <PreferenceSelect
