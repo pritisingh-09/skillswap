@@ -1058,16 +1058,6 @@ export default function SkillSwapPage() {
     [preferences]
   );
 
-  // Live preview of the real partners that match the currently-selected
-  // filters, ranked by matching rate (best fit first).
-  const preferenceMatches = useMemo(
-    () =>
-      members
-        .filter((member) => matchesPreferences(member, draftPreferences))
-        .sort((a, b) => b.matchPercent - a.matchPercent),
-    [draftPreferences]
-  );
-
   const current = discoverPool[index];
   const next = discoverPool[index + 1];
 
@@ -2064,28 +2054,6 @@ export default function SkillSwapPage() {
                     Reset
                   </button>
                 </div>
-
-                <p className="mt-3 rounded-2xl bg-[#f3eff8] px-4 py-2.5 text-sm text-[#65527f]">
-                  {preferenceMatches.length === 0
-                    ? "No partners match your filters."
-                    : `${preferenceMatches.length} of ${members.length} partners match your filters.`}
-                </p>
-
-                {preferenceMatches.length > 0 && (
-                  <div className="mt-2 space-y-2">
-                    {preferenceMatches.map((member) => (
-                      <div
-                        key={member.id}
-                        className="flex items-center justify-between gap-3 rounded-2xl bg-[#f3eff8] px-4 py-2.5 text-sm text-[#65527f]"
-                      >
-                        <span className="truncate">{member.name}</span>
-                        <span className="shrink-0 font-medium text-[#8d75bb]">
-                          {member.matchPercent}% match
-                        </span>
-                      </div>
-                    ))}
-                  </div>
-                )}
 
                 <div className="mt-5 space-y-4">
                   <PreferenceSelect
