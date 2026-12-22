@@ -124,165 +124,6 @@ const members: Member[] = [
     ],
     youCanTeach: ["Public Speaking", "Content Writing"],
   },
-  {
-    id: 4,
-    name: "Neha Kapoor",
-    age: 23,
-    location: "Pune",
-    state: "Maharashtra",
-    initials: "NK",
-    color: "from-[#f3e4dc] to-[#ead3c8]",
-    headline: "Communicator, storyteller and lifelong learner.",
-    bio: "Finding the right words. I love helping people communicate their ideas clearly.",
-    availability: ["Flexible", "Online"],
-    online: true,
-    rating: 4.8,
-    canTeach: [
-      { name: "Public Speaking", level: "Expert" },
-      { name: "Content Writing", level: "Expert" },
-      { name: "Storytelling", level: "Advanced" },
-    ],
-    wantsToLearn: [
-      { name: "UI/UX Design", level: "Beginner" },
-      { name: "Figma", level: "Beginner" },
-    ],
-    interests: ["Writing", "Books", "Travel"],
-    matchPercent: 92,
-    matchReasons: [
-      "Neha can teach Public Speaking, which you want to learn.",
-      "You can teach UI/UX Design, which Neha wants to learn.",
-      "You are both flexible with timing.",
-      "You both prefer online sessions.",
-    ],
-    youCanTeach: ["UI/UX Design", "Figma"],
-  },
-  {
-    id: 5,
-    name: "Ishaan Verma",
-    age: 25,
-    location: "Hyderabad",
-    state: "Telangana",
-    initials: "IV",
-    color: "from-[#e1e4f2] to-[#cfd4e9]",
-    headline: "Data enthusiast who loves creative projects.",
-    bio: "Turning messy data into dashboards that tell a story.",
-    availability: ["Weekends", "In person"],
-    online: false,
-    rating: 4.5,
-    canTeach: [
-      { name: "Power BI", level: "Advanced" },
-      { name: "SQL", level: "Expert" },
-      { name: "Excel", level: "Expert" },
-    ],
-    wantsToLearn: [
-      { name: "Photography", level: "Beginner" },
-      { name: "Video Editing", level: "Beginner" },
-    ],
-    interests: ["Analytics", "Photography", "Music"],
-    matchPercent: 74,
-    matchReasons: [
-      "Ishaan can teach SQL, which you want to learn.",
-      "You can teach Photography, which Ishaan wants to learn.",
-      "You both speak English.",
-    ],
-    youCanTeach: ["Photography", "Video Editing"],
-  },
-  {
-    id: 6,
-    name: "Priya Nair",
-    age: 27,
-    location: "Bengaluru",
-    state: "Karnataka",
-    initials: "PN",
-    color: "from-[#e8dcf5] to-[#d9c9ed]",
-    headline: "Backend engineer curious about design.",
-    bio: "Building APIs and systems. I want to make my projects look good too.",
-    availability: ["Weekends", "Online"],
-    online: true,
-    rating: 4.9,
-    canTeach: [
-      { name: "Python", level: "Expert" },
-      { name: "Node.js", level: "Advanced" },
-      { name: "SQL", level: "Advanced" },
-    ],
-    wantsToLearn: [
-      { name: "UI/UX Design", level: "Beginner" },
-      { name: "Figma", level: "Beginner" },
-    ],
-    interests: ["Open source", "Hiking", "Board games"],
-    matchPercent: 95,
-    matchReasons: [
-      "Priya can teach Python, which you want to learn.",
-      "You can teach UI/UX Design, which Priya wants to learn.",
-      "You both prefer weekend online sessions.",
-      "You are both in Bengaluru.",
-      "You both speak English.",
-    ],
-    youCanTeach: ["UI/UX Design", "Figma"],
-  },
-  {
-    id: 7,
-    name: "Arjun Reddy",
-    age: 29,
-    location: "Chennai",
-    state: "Tamil Nadu",
-    initials: "AR",
-    color: "from-[#e4eadb] to-[#d1ddc6]",
-    headline: "Photographer who wants to learn code.",
-    bio: "I capture moments for a living. Now I want to build things that last.",
-    availability: ["Flexible", "Online"],
-    online: false,
-    rating: 4.6,
-    canTeach: [
-      { name: "Photography", level: "Expert" },
-      { name: "Video Editing", level: "Advanced" },
-    ],
-    wantsToLearn: [
-      { name: "Python", level: "Beginner" },
-      { name: "Web Development", level: "Beginner" },
-    ],
-    interests: ["Cinema", "Travel", "Cooking"],
-    matchPercent: 81,
-    matchReasons: [
-      "Arjun can teach Photography, which you want to learn.",
-      "You can teach Python, which Arjun wants to learn.",
-      "You both prefer online sessions.",
-      "You both speak English.",
-    ],
-    youCanTeach: ["Python", "Web Development"],
-  },
-  {
-    id: 8,
-    name: "Meera Joshi",
-    age: 26,
-    location: "Ahmedabad",
-    state: "Gujarat",
-    initials: "MJ",
-    color: "from-[#e1e4f2] to-[#cfd4e9]",
-    headline: "Researcher who loves teaching and learning.",
-    bio: "I break down complex ideas into simple, memorable lessons.",
-    availability: ["Evenings", "Online"],
-    online: true,
-    rating: 4.8,
-    canTeach: [
-      { name: "Data Analysis", level: "Expert" },
-      { name: "Statistics", level: "Expert" },
-      { name: "Python", level: "Advanced" },
-    ],
-    wantsToLearn: [
-      { name: "Public Speaking", level: "Beginner" },
-      { name: "Content Writing", level: "Beginner" },
-    ],
-    interests: ["Science", "Yoga", "Books"],
-    matchPercent: 89,
-    matchReasons: [
-      "Meera can teach Data Analysis, which you want to learn.",
-      "You can teach Public Speaking, which Meera wants to learn.",
-      "You both prefer evening online sessions.",
-      "You both speak English.",
-    ],
-    youCanTeach: ["Public Speaking", "Content Writing"],
-  },
 ];
 
 // --- Matching preference reference data -------------------------------------
@@ -475,7 +316,7 @@ type Certification = {
   skill: string;
   title: string;
   issuer: string;
-  link?: string;
+  fileName?: string;
 };
 
 type Account = {
@@ -550,7 +391,56 @@ type AiChatMessage = {
 
 type LearnTool = "Skill gap" | "Roadmap" | "Assessment" | "Assistant";
 
-const DISCOVER_START = 1;
+const DISCOVER_START = 0;
+
+// --- Session + cloud state persistence --------------------------------------
+// The session lives in localStorage so a refresh keeps the member signed in,
+// and their working state is mirrored to Supabase so it survives reloads and
+// stays tied to the account rather than the browser tab.
+const SESSION_STORAGE_KEY = "skillswap.session";
+
+type PersistedState = {
+  profile: ProfileData | null;
+  matches: MatchRecord[] | null;
+  conversations: Record<number, Message[]> | null;
+  activity: ActivityItem[] | null;
+};
+
+function readStoredAccount(): Account | null {
+  if (typeof window === "undefined") return null;
+  try {
+    const raw = window.localStorage.getItem(SESSION_STORAGE_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw) as Partial<Account>;
+    if (
+      parsed &&
+      typeof parsed.name === "string" &&
+      typeof parsed.email === "string"
+    ) {
+      return {
+        name: parsed.name,
+        email: parsed.email,
+        color: typeof parsed.color === "string" ? parsed.color : "",
+      };
+    }
+  } catch {
+    // ignore malformed session data
+  }
+  return null;
+}
+
+function writeStoredAccount(account: Account | null) {
+  if (typeof window === "undefined") return;
+  try {
+    if (account) {
+      window.localStorage.setItem(SESSION_STORAGE_KEY, JSON.stringify(account));
+    } else {
+      window.localStorage.removeItem(SESSION_STORAGE_KEY);
+    }
+  } catch {
+    // ignore storage failures (private mode, quota, etc.)
+  }
+}
 
 const profileTeach: Skill[] = [
   { name: "Python", level: "Advanced" },
@@ -596,173 +486,6 @@ const LEARN_TOOLS: LearnTool[] = [
 ];
 
 const LEVEL_OPTIONS = ["Beginner", "Intermediate", "Advanced", "Expert"];
-
-// Sample matches, conversations and activity shown to signed-out visitors.
-// Once a member signs in, these are replaced by their own live data.
-const SAMPLE_MATCHES: MatchRecord[] = [
-  { member: members[0], matchedAt: "10 Dec 2026", isNew: true, activeExchange: true, youTeach: "Python", youLearn: "UI/UX Design" },
-  { member: members[1], matchedAt: "10 Dec 2026", isNew: true, activeExchange: false, youTeach: "Python", youLearn: "Spanish" },
-  { member: members[2], matchedAt: "9 Dec 2026", isNew: false, activeExchange: false, youTeach: "Python", youLearn: "Web Development" },
-  { member: members[3], matchedAt: "9 Dec 2026", isNew: false, activeExchange: false, youTeach: "React", youLearn: "Public Speaking" },
-  { member: members[4], matchedAt: "8 Dec 2026", isNew: false, activeExchange: false, youTeach: "Python", youLearn: "SQL" },
-  { member: members[5], matchedAt: "8 Dec 2026", isNew: true, activeExchange: true, youTeach: "React", youLearn: "Python" },
-  { member: members[6], matchedAt: "7 Dec 2026", isNew: false, activeExchange: false, youTeach: "Python", youLearn: "Photography" },
-  { member: members[7], matchedAt: "7 Dec 2026", isNew: false, activeExchange: false, youTeach: "React", youLearn: "Data Analysis" },
-];
-
-const SAMPLE_CONVERSATIONS: Record<number, Message[]> = {
-  [members[0].id]: [
-    { id: 1, text: "Hi! I'd love to trade UI/UX design sessions for Python basics. When are you free this weekend?", sender: "them", timestamp: "10:24 AM" },
-    { id: 2, text: "Saturday works for me. I'll set up a starter Python notebook before we meet.", sender: "me", timestamp: "10:31 AM" },
-    { id: 3, text: "Perfect — I'll bring a Figma file for your side project.", sender: "them", timestamp: "10:33 AM" },
-  ],
-  [members[1].id]: [
-    { id: 1, text: "Hola! Could you help me automate my lesson planning with Python?", sender: "them", timestamp: "9:02 AM" },
-    { id: 2, text: "Sure! We'll start with a small script and grow from there.", sender: "me", timestamp: "9:10 AM" },
-  ],
-  [members[2].id]: [
-    { id: 1, text: "Happy to walk you through React if you can share some speaking tips.", sender: "them", timestamp: "Yesterday" },
-    { id: 2, text: "Deal. Let's start with a 30-minute mock talk.", sender: "me", timestamp: "Yesterday" },
-  ],
-  [members[3].id]: [
-    { id: 1, text: "I can review your slide deck for storytelling. Could you sketch a simple UI for me?", sender: "them", timestamp: "Yesterday" },
-    { id: 2, text: "Absolutely — I'll send a wireframe this evening.", sender: "me", timestamp: "Yesterday" },
-  ],
-  [members[4].id]: [
-    { id: 1, text: "Want to start with SQL joins? I have a great practice dataset ready.", sender: "them", timestamp: "8 Dec" },
-    { id: 2, text: "Yes please, that sounds perfect.", sender: "me", timestamp: "8 Dec" },
-  ],
-  [members[5].id]: [
-    { id: 1, text: "Bengaluru buddy! Want to pair on a Python project this weekend?", sender: "them", timestamp: "8 Dec" },
-    { id: 2, text: "Let's do it. I'll bring the design mockups.", sender: "me", timestamp: "8 Dec" },
-  ],
-  [members[6].id]: [
-    { id: 1, text: "I can teach you photography composition. Could you show me some Python basics?", sender: "them", timestamp: "7 Dec" },
-    { id: 2, text: "Happy to. We'll build a tiny script together.", sender: "me", timestamp: "7 Dec" },
-  ],
-  [members[7].id]: [
-    { id: 1, text: "Your data-analysis notes were so clear. Could we swap for public-speaking practice?", sender: "them", timestamp: "7 Dec" },
-    { id: 2, text: "Glad they helped! Let's schedule a session.", sender: "me", timestamp: "7 Dec" },
-  ],
-};
-
-const SAMPLE_ACTIVITY: ActivityItem[] = [
-  { id: 108, type: "conversation", text: "Aditi Sharma replied to your message.", date: "10 Dec 2026", unread: true },
-  { id: 107, type: "match", text: "You have a new mutual match with Rahul Mehta.", date: "10 Dec 2026", unread: true },
-  { id: 106, type: "ai", text: 'Skill gap analysis generated for "AI engineer".', date: "10 Dec 2026", unread: false },
-  { id: 105, type: "certification", text: "Your Python skill was verified by certification.", date: "9 Dec 2026", unread: false },
-  { id: 104, type: "conversation", text: "Sofia Martinez started a conversation.", date: "9 Dec 2026", unread: false },
-  { id: 103, type: "like", text: "Someone liked your profile.", date: "9 Dec 2026", unread: true },
-  { id: 102, type: "profile", text: "You updated your profile.", date: "8 Dec 2026", unread: false },
-  { id: 101, type: "match", text: "You have a new mutual match with Neha Kapoor.", date: "8 Dec 2026", unread: false },
-];
-
-// Example roadmap shown to signed-out visitors (eight phases of real-world
-// content). Signed-in members get an AI-generated roadmap instead.
-const SAMPLE_ROADMAP: RoadmapResult = {
-  goal: "AI Engineer",
-  summary:
-    "A practical path from Python basics to shipping a working AI application. Each phase builds on the last, mixing fundamentals with hands-on projects so you always have something to show.",
-  totalWeeks: 20,
-  phases: [
-    {
-      title: "Python foundations",
-      weeks: 3,
-      focus:
-        "Get comfortable with the Python you will use every day: functions, data structures, virtual environments and clean code.",
-      outcomes: [
-        "Write small Python programs that read input and produce formatted output.",
-        "Use lists, dictionaries and sets to organise data.",
-        "Set up a virtual environment and install a package.",
-      ],
-      resources: ["Python official docs", "Automate the Boring Stuff", "Exercism Python track"],
-    },
-    {
-      title: "Data handling and SQL",
-      weeks: 2,
-      focus:
-        "Learn to load, clean and query data, which is the input to every AI system.",
-      outcomes: [
-        "Load a CSV into pandas and inspect its shape, types and missing values.",
-        "Write SQL SELECT, JOIN and GROUP BY queries.",
-        "Explain train, validation and test splits.",
-      ],
-      resources: ["pandas user guide", "SQLBolt", "Mode SQL tutorial"],
-    },
-    {
-      title: "Mathematics and statistics",
-      weeks: 2,
-      focus:
-        "Build the intuition behind models: vectors, probability and optimisation.",
-      outcomes: [
-        "Perform vector and matrix operations with NumPy.",
-        "Describe mean, variance and probability distributions.",
-        "Understand how gradient descent reduces a loss.",
-      ],
-      resources: ["Khan Academy linear algebra", "3Blue1Brown Essence of Linear Algebra", "Think Stats"],
-    },
-    {
-      title: "Machine learning fundamentals",
-      weeks: 3,
-      focus:
-        "Train, evaluate and compare your first supervised models.",
-      outcomes: [
-        "Fit a baseline and a logistic regression model with scikit-learn.",
-        "Choose sensible metrics and read a confusion matrix.",
-        "Spot overfitting and apply cross-validation.",
-      ],
-      resources: ["scikit-learn docs", "Andrew Ng Machine Learning", "Hands-On ML (Géron)"],
-    },
-    {
-      title: "Deep learning with PyTorch",
-      weeks: 3,
-      focus:
-        "Move from classical ML to neural networks and understand training loops.",
-      outcomes: [
-        "Train a small neural network on a real dataset.",
-        "Use tensors, autograd and dataloaders confidently.",
-        "Debug an unstable training run.",
-      ],
-      resources: ["PyTorch tutorials", "fast.ai", "Deep Learning with PyTorch"],
-    },
-    {
-      title: "LLM application development",
-      weeks: 3,
-      focus:
-        "Build applications on top of large language models, including retrieval and evaluation.",
-      outcomes: [
-        "Call an LLM API and manage prompts and tokens.",
-        "Build a retrieval-augmented question-answering prototype.",
-        "Set up a small, fixed evaluation set.",
-      ],
-      resources: ["OpenAI / Gemini API docs", "LangChain docs", "Pinecone learning centre"],
-    },
-    {
-      title: "Model deployment and MLOps",
-      weeks: 3,
-      focus:
-        "Serve models reliably and keep them healthy after deployment.",
-      outcomes: [
-        "Containerise a model and expose it through an API.",
-        "Log predictions and track latency and cost.",
-        "Write a reproducible setup with dependency pinning.",
-      ],
-      resources: ["FastAPI docs", "Docker getting started", "Made With ML"],
-    },
-    {
-      title: "End-to-end capstone project",
-      weeks: 1,
-      focus:
-        "Combine everything into one portfolio-ready AI application.",
-      outcomes: [
-        "Ship an app that turns a real problem into a working AI feature.",
-        "Document data, model choices, metrics and limitations.",
-        "Present the project to a peer for feedback.",
-      ],
-      resources: ["GitHub docs", "MLOps Zoomcamp", "Peer review checklist"],
-    },
-  ],
-};
 
 function initialsFrom(name: string) {
   return (
@@ -1137,6 +860,8 @@ export default function SkillSwapPage() {
 
   // Auth + editable profile
   const [account, setAccount] = useState<Account | null>(null);
+  const [sessionReady, setSessionReady] = useState(false);
+  const [stateLoaded, setStateLoaded] = useState(false);
   const [signInOpen, setSignInOpen] = useState(false);
   const [authMode, setAuthMode] = useState<AuthMode>("signin");
   const [profile, setProfile] = useState<ProfileData>(DEFAULT_PROFILE);
@@ -1189,7 +914,7 @@ export default function SkillSwapPage() {
   );
 
   // Live matches & messaging state — this is a member's real data, populated as
-  // they swipe and chat. Signed-out visitors see the SAMPLE_* data instead.
+  // they swipe and chat, then persisted to Supabase per account.
   const [matches, setMatches] = useState<MatchRecord[]>([]);
   const matchesRef = useRef(matches);
   const [conversations, setConversations] = useState<Record<number, Message[]>>({});
@@ -1202,32 +927,23 @@ export default function SkillSwapPage() {
   const [sendingMsg, setSendingMsg] = useState(false);
   const [swapSent, setSwapSent] = useState<Record<number, boolean>>({});
 
-  // Live activity feed — a member's real activity, prepended to as they
-  // interact. Signed-out visitors see the SAMPLE_ACTIVITY list instead.
+  // Live activity feed — a member's real activity, prepended to as they interact.
   const [activity, setActivity] = useState<ActivityItem[]>([]);
   const [likesSent, setLikesSent] = useState(0);
-  const [guestActivityRead, setGuestActivityRead] = useState(false);
 
-  // Verification via certifications (publish or link to earn a badge)
-  const [certifications, setCertifications] = useState<Certification[]>([
-    {
-      id: 1,
-      skill: "AI Engineer",
-      title: "Python for Everybody",
-      issuer: "Coursera",
-      link: "https://coursera.org/verify/6PYQ8L2M",
-    },
-  ]);
+  // Verification via uploaded certificates — a member starts with none and only
+  // earns a verification badge once they upload a certificate.
+  const [certifications, setCertifications] = useState<Certification[]>([]);
   const [certFormOpen, setCertFormOpen] = useState(false);
   const [certSkill, setCertSkill] = useState(profileTeach[0].name);
   const [certTitle, setCertTitle] = useState("");
   const [certIssuer, setCertIssuer] = useState("");
-  const [certLink, setCertLink] = useState("");
+  const [certFile, setCertFile] = useState<File | null>(null);
   const [certError, setCertError] = useState("");
 
   const messageIdRef = useRef(1);
   const activityIdRef = useRef(1);
-  const certIdRef = useRef(2);
+  const certIdRef = useRef(1);
 
   // Keep the latest matches available to the swipe handler
   useEffect(() => {
@@ -1253,6 +969,85 @@ export default function SkillSwapPage() {
     },
     []
   );
+
+  // Restore a saved session once on mount so a refresh keeps the member signed
+  // in instead of dropping them back to the sign-in screen.
+  useEffect(() => {
+    const stored = readStoredAccount();
+    if (stored) {
+      setAccount(stored);
+      setProfile((prev) => ({ ...prev, name: stored.name, email: stored.email }));
+    }
+    setSessionReady(true);
+  }, []);
+
+  // Load this member's saved state from Supabase whenever the account changes.
+  useEffect(() => {
+    if (!account) {
+      setStateLoaded(false);
+      return;
+    }
+    let cancelled = false;
+    setStateLoaded(false);
+    (async () => {
+      try {
+        const res = await fetch(
+          `/api/skillswap/state?email=${encodeURIComponent(account.email)}`
+        );
+        if (!res.ok) return;
+        const data = (await res.json()) as { state?: PersistedState };
+        if (cancelled || !data.state) return;
+        const saved = data.state;
+        if (saved.profile) setProfile(saved.profile);
+        const restoredMatches = Array.isArray(saved.matches) ? saved.matches : [];
+        const restoredConversations =
+          saved.conversations && typeof saved.conversations === "object"
+            ? saved.conversations
+            : {};
+        const restoredActivity = Array.isArray(saved.activity) ? saved.activity : [];
+        setMatches(restoredMatches);
+        setConversations(restoredConversations);
+        setActivity(restoredActivity);
+        // Keep the id counters ahead of anything we just restored.
+        const maxActivityId = restoredActivity.reduce(
+          (max, item) => Math.max(max, item.id),
+          0
+        );
+        activityIdRef.current = maxActivityId + 1;
+        const maxMessageId = Object.values(restoredConversations)
+          .flat()
+          .reduce((max, message) => Math.max(max, message.id), 0);
+        messageIdRef.current = maxMessageId + 1;
+      } catch {
+        // Not reachable — keep whatever is already in memory.
+      } finally {
+        if (!cancelled) setStateLoaded(true);
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [account]);
+
+  // Mirror changes to Supabase (debounced) so state survives reloads and stays
+  // attached to the account.
+  useEffect(() => {
+    if (!account || !stateLoaded) return;
+    const handle = window.setTimeout(() => {
+      void fetch("/api/skillswap/state", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          email: account.email,
+          profile,
+          matches,
+          conversations,
+          activity,
+        }),
+      }).catch(() => {});
+    }, 500);
+    return () => window.clearTimeout(handle);
+  }, [account, stateLoaded, profile, matches, conversations, activity]);
 
   const startRef = useRef({ x: 0, y: 0 });
   const movedRef = useRef(false);
@@ -1392,11 +1187,7 @@ export default function SkillSwapPage() {
   };
 
   const markAllRead = () => {
-    if (account) {
-      setActivity((prev) => prev.map((item) => ({ ...item, unread: false })));
-    } else {
-      setGuestActivityRead(true);
-    }
+    setActivity((prev) => prev.map((item) => ({ ...item, unread: false })));
   };
 
   const updatePreference = <K extends keyof Preferences>(
@@ -1417,43 +1208,31 @@ export default function SkillSwapPage() {
   };
 
   const addCertification = () => {
-    const title = certTitle.trim();
-    const link = certLink.trim();
-    if (!certSkill || !title) {
-      setCertError("Add a certification title to continue.");
+    if (!certSkill) {
+      setCertError("Choose a skill to verify.");
       return;
     }
-    if (!link) {
-      setCertError("A credential link is required to verify this certification.");
+    if (!certFile) {
+      setCertError("Upload a certificate file to verify this skill.");
       return;
     }
-    let validLink = false;
-    try {
-      const parsed = new URL(link);
-      validLink = parsed.protocol === "http:" || parsed.protocol === "https:";
-    } catch {
-      validLink = false;
-    }
-    if (!validLink) {
-      setCertError("Enter a valid credential link (starting with https://) to verify.");
-      return;
-    }
+    const fallbackTitle = certFile.name.replace(/\.[^.]+$/, "");
     setCertifications((prev) => [
       ...prev,
       {
         id: certIdRef.current++,
         skill: certSkill,
-        title,
+        title: certTitle.trim() || fallbackTitle,
         issuer: certIssuer.trim() || "Self-published",
-        link,
+        fileName: certFile.name,
       },
     ]);
     setCertTitle("");
     setCertIssuer("");
-    setCertLink("");
+    setCertFile(null);
     setCertError("");
     setCertFormOpen(false);
-    pushActivity("certification", `${certSkill} skill verified by certification.`);
+    pushActivity("certification", `${certSkill} skill verified by uploaded certificate.`);
   };
 
   // --- Auth (name + email + password) -------------------------------------
@@ -1463,16 +1242,28 @@ export default function SkillSwapPage() {
   };
 
   const signIn = (acc: Account) => {
+    writeStoredAccount(acc);
     setAccount(acc);
     setProfile((prev) => ({ ...prev, name: acc.name, email: acc.email }));
     setSignInOpen(false);
-    pushActivity("profile", `Signed in as ${acc.name}.`);
   };
 
   const signOut = () => {
+    writeStoredAccount(null);
     setAccount(null);
     setProfile(DEFAULT_PROFILE);
     setProfileEditing(false);
+    setMatches([]);
+    setConversations({});
+    setActivity([]);
+    setLikesSent(0);
+    setSwapSent({});
+    setSwapRequestOpen({});
+    setMatchedMember(null);
+    setActiveChat(members[0].id);
+    setIndex(DISCOVER_START);
+    setHistory([]);
+    setActiveTab("Discover");
   };
 
   // --- Editable profile ----------------------------------------------------
@@ -1810,17 +1601,12 @@ export default function SkillSwapPage() {
     "Learn with AI",
     "My profile",
   ];
-  // Signed-out visitors see sample data; signed-in members see their own.
-  const displayedMatches = account ? matches : SAMPLE_MATCHES;
-  const displayedConversations = account ? conversations : SAMPLE_CONVERSATIONS;
-  const activityItems: ActivityItem[] = account
-    ? activity
-    : guestActivityRead
-    ? SAMPLE_ACTIVITY.map((item) => ({ ...item, unread: false }))
-    : SAMPLE_ACTIVITY;
+  const displayedMatches = matches;
+  const displayedConversations = conversations;
+  const activityItems: ActivityItem[] = activity;
   const activityCount = activityItems.filter((item) => item.unread).length;
-  const displayedLikesSent = account ? likesSent : SAMPLE_MATCHES.length;
-  const displayedRoadmap: RoadmapResult | null = roadmap ?? (account ? null : SAMPLE_ROADMAP);
+  const displayedLikesSent = likesSent;
+  const displayedRoadmap: RoadmapResult | null = roadmap;
   const verifiedSkills = new Set(certifications.map((c) => c.skill));
   const activeExchangeCount = displayedMatches.filter((m) => m.activeExchange).length;
   const profileInitials = initialsFrom(profile.name);
@@ -1840,6 +1626,70 @@ export default function SkillSwapPage() {
 
   const likeOpacity = dragX > 0 ? Math.min(dragX / 110, 1) : 0;
   const passOpacity = dragX < 0 ? Math.min(-dragX / 110, 1) : 0;
+
+  // Signed-out visitors get the sign-in screen only — there is no guest or
+  // sample data, every member must be a real registered account.
+  if (!sessionReady) {
+    return (
+      <main className="flex min-h-screen items-center justify-center bg-[#faf9f6] text-[#24231f]">
+        <p className="text-sm text-[#99948b]">Loading…</p>
+      </main>
+    );
+  }
+
+  if (!account) {
+    return (
+      <main className="min-h-screen bg-[#faf9f6] text-[#24231f]">
+        <nav className="border-b border-[#e9e5dd] bg-[#faf9f6]">
+          <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4 md:px-12">
+            <Link href="/" className="text-2xl font-semibold tracking-tight">
+              Skill Swap<span className="text-[#9b83c9]">.</span>
+            </Link>
+            <div className="hidden text-xs tracking-[0.24em] text-[#77736d] sm:block">
+              THE SKILL EXCHANGE COMMUNITY
+            </div>
+          </div>
+        </nav>
+
+        <section className="mx-auto flex max-w-2xl flex-col items-center px-6 py-24 text-center">
+          <p className="text-[11px] font-semibold tracking-[0.24em] text-[#8d75bb]">
+            YOUR SKILLS HAVE VALUE
+          </p>
+          <h1 className="mt-5 text-5xl font-medium leading-[1.08] tracking-tight md:text-6xl">
+            Learn from people.
+            <br />
+            <span className="text-[#9b83c9]">Grow with people.</span>
+          </h1>
+          <p className="mt-5 max-w-xl text-base leading-7 text-[#77736d]">
+            Sign in to start swapping skills. Create an account to teach what you
+            know and learn what you&apos;ve always wanted to.
+          </p>
+          <div className="mt-9 flex flex-col gap-3 sm:flex-row">
+            <button
+              onClick={() => openAuth("register")}
+              className="rounded-full bg-[#1c1a16] px-8 py-3 text-sm font-medium text-white transition hover:bg-[#33302a]"
+            >
+              Create account
+            </button>
+            <button
+              onClick={() => openAuth("signin")}
+              className="rounded-full border border-[#e9e5dd] bg-white px-8 py-3 text-sm font-medium text-[#3a3347] transition hover:bg-[#f5f3ef]"
+            >
+              Sign in
+            </button>
+          </div>
+        </section>
+
+        {signInOpen && (
+          <AuthModal
+            initialMode={authMode}
+            onClose={() => setSignInOpen(false)}
+            onSuccess={signIn}
+          />
+        )}
+      </main>
+    );
+  }
 
   return (
     <main className="min-h-screen bg-[#faf9f6] text-[#24231f]">
@@ -2836,33 +2686,7 @@ export default function SkillSwapPage() {
             ))}
           </div>
 
-          {/* The Roadmap tool stays available to guests (showing a sample
-              roadmap); the other AI tools require sign-in. */}
-          {!account && learnTool !== "Roadmap" ? (
-            <div className="rounded-3xl border border-dashed border-[#e5ddee] bg-white px-8 py-20 text-center">
-              <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-[#ede4f8] text-[#8d75bb]">
-                <SparkIcon className="h-7 w-7" />
-              </div>
-              <p className="mx-auto mt-6 max-w-md text-lg leading-8 text-[#3a3347]">
-                Sign in to use the AI learning tools. Your analyses, roadmap and
-                results are saved to your account.
-              </p>
-              <div className="mt-7 flex flex-wrap justify-center gap-3">
-                <button
-                  onClick={() => openAuth("signin")}
-                  className="rounded-full border border-[#e9e5dd] bg-white px-6 py-3 text-sm font-medium text-[#3a3347] transition hover:bg-[#f5f3ef]"
-                >
-                  Sign in
-                </button>
-                <button
-                  onClick={() => openAuth("register")}
-                  className="rounded-full bg-[#1c1a16] px-6 py-3 text-sm font-medium text-white transition hover:bg-[#33302a]"
-                >
-                  Create account
-                </button>
-              </div>
-            </div>
-          ) : (
+          <>
             <>
               {/* SKILL GAP */}
               {learnTool === "Skill gap" && (
@@ -3198,21 +3022,13 @@ export default function SkillSwapPage() {
 
                     <button
                       onClick={() =>
-                        account ? buildRoadmap() : openAuth()
+                        buildRoadmap()
                       }
-                      disabled={
-                        (account && !roadmapGoal.trim()) || roadmapLoading
-                      }
+                      disabled={!roadmapGoal.trim() || roadmapLoading}
                       className="mt-6 w-full rounded-full bg-[#1c1a16] px-5 py-3 text-sm font-medium text-white transition hover:bg-[#33302a] disabled:opacity-40"
                     >
                       {roadmapLoading ? "Building..." : "Build my roadmap"}
                     </button>
-                    {!account && (
-                      <p className="mt-3 text-xs leading-5 text-[#99948b]">
-                        You are viewing an example roadmap. Sign in to build and
-                        save your own.
-                      </p>
-                    )}
                     {roadmapError && (
                       <p className="mt-3 text-xs font-medium text-[#c0463f]">
                         {roadmapError}
@@ -3245,11 +3061,6 @@ export default function SkillSwapPage() {
                             AI ROADMAP · {displayedRoadmap.totalWeeks} WEEKS ·{" "}
                             {displayedRoadmap.phases.length} PHASES
                           </p>
-                          {!account && (
-                            <span className="rounded-full bg-[#f1ebf9] px-3 py-1 text-[11px] font-medium text-[#65527f]">
-                              Example
-                            </span>
-                          )}
                         </div>
                         <h3 className="mt-2 text-2xl font-medium tracking-tight">
                           {displayedRoadmap.goal}
@@ -3565,7 +3376,7 @@ export default function SkillSwapPage() {
                 </div>
               )}
             </>
-          )}
+          </>
         </section>
       )}
 
@@ -3928,6 +3739,13 @@ export default function SkillSwapPage() {
                     CERTIFICATIONS
                   </p>
 
+                  {certifications.length === 0 && !certFormOpen && (
+                    <p className="mt-3 rounded-2xl border border-dashed border-[#ece5f5] bg-[#faf8fd] px-4 py-3 text-sm text-[#99948b]">
+                      No certificates yet. Upload one to earn a verification
+                      badge on your skill.
+                    </p>
+                  )}
+
                   <div className="mt-3 space-y-3">
                     {certifications.map((cert) => (
                       <div
@@ -3949,15 +3767,11 @@ export default function SkillSwapPage() {
                           <p className="mt-0.5 text-sm text-[#99948b]">
                             {cert.issuer} · certifies {cert.skill}
                           </p>
-                          {cert.link && (
-                            <a
-                              href={cert.link}
-                              target="_blank"
-                              rel="noreferrer"
-                              className="mt-1 inline-block truncate text-sm text-[#8069a9] hover:underline"
-                            >
-                              {cert.link} ↗
-                            </a>
+                          {cert.fileName && (
+                            <p className="mt-1 inline-flex items-center gap-1.5 truncate rounded-full bg-[#f1ebf9] px-2.5 py-0.5 text-xs text-[#65527f]">
+                              <span aria-hidden="true">📎</span>
+                              {cert.fileName}
+                            </p>
                           )}
                         </div>
                       </div>
@@ -3969,7 +3783,7 @@ export default function SkillSwapPage() {
                       onClick={() => setCertFormOpen(true)}
                       className="mt-3 rounded-full border border-[#e9e5dd] bg-white px-5 py-2.5 text-sm font-medium text-[#3a3347] transition hover:bg-[#f5f3ef]"
                     >
-                      + Add certification
+                      + Upload certificate
                     </button>
                   ) : (
                     <div className="mt-3 rounded-2xl border border-[#e9e5dd] bg-[#faf9f6] p-4">
@@ -4019,35 +3833,39 @@ export default function SkillSwapPage() {
                             className="w-full rounded-xl border border-[#e9e5dd] bg-white px-4 py-2.5 text-sm outline-none focus:border-[#9b83c9]"
                           />
                         </div>
-                        <div>
+                        <div className="md:col-span-2">
                           <label className="mb-1.5 block text-sm text-[#77736d]">
-                            Credential link{" "}
+                            Certificate file{" "}
                             <span className="text-[#c0463f]">*</span>
                           </label>
                           <input
-                            type="url"
-                            required
-                            value={certLink}
+                            type="file"
+                            accept="image/*,application/pdf"
                             onChange={(e) => {
-                              setCertLink(e.target.value);
+                              setCertFile(e.target.files?.[0] ?? null);
                               if (certError) setCertError("");
                             }}
-                            placeholder="https://coursera.org/verify/xxxx"
-                            className="w-full rounded-xl border border-[#e9e5dd] bg-white px-4 py-2.5 text-sm outline-none focus:border-[#9b83c9]"
+                            className="w-full rounded-xl border border-[#e9e5dd] bg-white px-4 py-2 text-sm text-[#3a3347] outline-none file:mr-3 file:cursor-pointer file:rounded-full file:border-0 file:bg-[#f1ebf9] file:px-4 file:py-1.5 file:text-sm file:font-medium file:text-[#65527f] focus:border-[#9b83c9]"
                           />
+                          {certFile && (
+                            <p className="mt-1.5 text-xs font-medium text-[#2f7d4f]">
+                              {certFile.name} ready to upload
+                            </p>
+                          )}
                         </div>
                       </div>
                       <div className="mt-4 flex flex-wrap gap-3">
                         <button
                           onClick={addCertification}
-                          disabled={!certTitle.trim() || !certLink.trim()}
+                          disabled={!certFile}
                           className="rounded-full bg-[#9b83c9] px-5 py-2.5 text-sm font-medium text-white transition hover:bg-[#8069a9] disabled:opacity-40"
                         >
-                          Publish &amp; verify
+                          Upload &amp; verify
                         </button>
                         <button
                           onClick={() => {
                             setCertError("");
+                            setCertFile(null);
                             setCertFormOpen(false);
                           }}
                           className="rounded-full border border-[#e9e5dd] bg-white px-5 py-2.5 text-sm font-medium text-[#3a3347] transition hover:bg-[#f5f3ef]"
@@ -4061,8 +3879,8 @@ export default function SkillSwapPage() {
                         </p>
                       )}
                       <p className="mt-3 text-xs text-[#99948b]">
-                        A credential link is required. We verify the link and,
-                        once verified, add a verification badge to that skill.
+                        Upload your certificate file. Once uploaded, a
+                        verification badge is added to that skill.
                       </p>
                     </div>
                   )}

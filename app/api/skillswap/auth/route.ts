@@ -1,22 +1,14 @@
 import { NextResponse } from "next/server";
-import { promises as fs } from "fs";
-import path from "path";
 import crypto from "crypto";
+import { getSupabase } from "@/app/lib/supabase";
 
 type StoredUser = {
-  name: string;
   email: string;
+  name: string;
   salt: string;
   hash: string;
   color: string;
-  createdAt: string;
 };
-
-// Accounts live in a JSON file so a credential registered once works on a
-// later sign-in. The path sits under node_modules/.cache, which is ignored by
-// the dev file watcher and by git.
-const STORE_DIR = path.join(process.cwd(), "node_modules", ".cache", "skillswap");
-const STORE_FILE = path.join(STORE_DIR, "users.json");
 
 const AVATAR_COLORS = [
   "from-[#d7e3f5] to-[#c3d4ec]",
@@ -25,21 +17,6 @@ const AVATAR_COLORS = [
   "from-[#e8dcf5] to-[#d9c9ed]",
   "from-[#f6e3e6] to-[#eccfd6]",
 ];
-
-async function readUsers(): Promise<StoredUser[]> {
-  try {
-    const raw = await fs.readFile(STORE_FILE, "utf8");
-    const parsed: unknown = JSON.parse(raw);
-    return Array.isArray(parsed) ? (parsed as StoredUser[]) : [];
-  } catch {
-    return [];
-  }
-}
-
-async function writeUsers(users: StoredUser[]): Promise<void> {
-  await fs.mkdir(STORE_DIR, { recursive: true });
-  await fs.writeFile(STORE_FILE, JSON.stringify(users, null, 2), "utf8");
-}
 
 function hashPassword(password: string, salt: string): string {
   return crypto.scryptSync(password, salt, 64).toString("hex");
@@ -60,6 +37,14 @@ function colorFor(email: string): string {
 }
 
 export async function POST(request: Request) {
+  const supabase = getSupabase();
+  if (!supabase) {
+    return NextResponse.json(
+      { error: "Supabase is not configured on the server." },
+      { status: 500 },
+    );
+  }
+
   let body: {
     action?: string;
     name?: string;
@@ -96,8 +81,6 @@ export async function POST(request: Request) {
     );
   }
 
-  const users = await readUsers();
-
   if (action === "register") {
     if (!name) {
       return NextResponse.json(
@@ -105,36 +88,79 @@ export async function POST(request: Request) {
         { status: 400 },
       );
     }
-    if (users.some((user) => user.email === email)) {
+
+    const existing = await supabase
+      .from("skillswap_users")
+      .select("email")
+      .eq("email", email)
+      .maybeSingle();
+
+    if (existing.error) {
+      return NextResponse.json(
+        { error: "Could not reach the account store." },
+        { status: 502 },
+      );
+    }
+    if (existing.data) {
       return NextResponse.json(
         { error: "An account with this email already exists." },
         { status: 409 },
       );
     }
+
     const salt = crypto.randomBytes(16).toString("hex");
     const user: StoredUser = {
-      name,
       email,
+      name,
       salt,
       hash: hashPassword(password, salt),
       color: colorFor(email),
-      createdAt: new Date().toISOString(),
     };
-    users.push(user);
-    await writeUsers(users);
-    return NextResponse.json({
-      user: { name: user.name, email: user.email, color: user.color },
-    });
+
+    const inserted = await supabase
+      .from("skillswap_users")
+      .insert(user)
+      .select("name, email, color")
+      .single();
+
+    if (inserted.error) {
+      if (inserted.error.code === "23505") {
+        return NextResponse.json(
+          { error: "An account with this email already exists." },
+          { status: 409 },
+        );
+      }
+      return NextResponse.json(
+        { error: "Could not create the account." },
+        { status: 502 },
+      );
+    }
+
+    return NextResponse.json({ user: inserted.data });
   }
 
   if (action === "login") {
-    const user = users.find((entry) => entry.email === email);
+    const found = await supabase
+      .from("skillswap_users")
+      .select("name, email, color, salt, hash")
+      .eq("email", email)
+      .maybeSingle();
+
+    if (found.error) {
+      return NextResponse.json(
+        { error: "Could not reach the account store." },
+        { status: 502 },
+      );
+    }
+
+    const user = found.data as StoredUser | null;
     if (!user || !safeEqual(user.hash, hashPassword(password, user.salt))) {
       return NextResponse.json(
         { error: "Incorrect email or password." },
         { status: 401 },
       );
     }
+
     return NextResponse.json({
       user: { name: user.name, email: user.email, color: user.color },
     });
