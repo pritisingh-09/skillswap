@@ -2714,7 +2714,7 @@ export default function SkillSwapPage() {
                             onChange={(e) =>
                               updateGapSkill(i, { name: e.target.value })
                             }
-                            placeholder="Skill, e.g. Python"
+                            placeholder="e.g. Python"
                             className="min-w-0 flex-1 rounded-xl border border-[#e9e5dd] bg-white px-4 py-2.5 text-sm outline-none focus:border-[#9b83c9]"
                           />
                           <div className="relative">
